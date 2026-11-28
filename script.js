@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     let currentStep = 2;
-    const totalSteps = 8; // Теперь 8 шагов
+    const totalSteps = 8; // 8 шагов (с 2 по 8 экран)
 
     const screens = document.querySelectorAll('.screen');
     const progressBarsContainer = document.getElementById('progressBars');
@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const stepCount = document.getElementById('stepCount');
     const scrollContent = document.getElementById('scrollContainer');
 
-    // Названия шагов (для шапки)
     const stepNames = {
         2: 'Кто ест',
         3: 'Приёмы пищи',
@@ -21,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         8: 'Финиш'
     };
 
-    // Динамически создаем 7 полосок прогресс-бара (для шагов со 2 по 8)
+    // Генерируем полоски прогресс-бара
     for (let i = 0; i < (totalSteps - 1); i++) {
         const bar = document.createElement('div');
         bar.className = 'progress-bar';
@@ -29,16 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const progressBars = document.querySelectorAll('.progress-bar');
 
-    // Функция обновления интерфейса при переходе
     function updateUI() {
-        // Скрыть все экраны
         screens.forEach(screen => screen.classList.remove('active'));
-        
-        // Показать текущий экран
         const currentScreen = document.getElementById(`screen-${currentStep}`);
         if(currentScreen) currentScreen.classList.add('active');
 
-        // Обновить прогресс-бар (закрашиваем пройденные)
         progressBars.forEach((bar, index) => {
             if (index < currentStep - 1) {
                 bar.classList.add('active');
@@ -47,25 +41,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Обновить текст шага
         if (stepNames[currentStep]) {
             stepName.textContent = stepNames[currentStep];
         }
-        // Нумерация для пользователя: Шаг 1 из 8, Шаг 2 из 8...
         stepCount.textContent = `Шаг ${currentStep - 1} из ${totalSteps - 1}`;
         
-        // Скрываем нижнюю кнопку "Далее" на последнем шаге (там своя кнопка отправки)
+        // На 8 шаге прячем кнопку "Далее"
         if (currentStep === 8) {
             bottomAction.style.display = 'none';
         } else {
             bottomAction.style.display = 'block';
         }
 
-        // Скролл наверх при смене экрана
-        scrollContent.scrollTo({ top: 0, behavior: 'smooth' });
+        // Скролл наверх
+        if (scrollContent) {
+            scrollContent.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 
-    // Обработчик кнопки "Далее"
     nextBtn.addEventListener('click', () => {
         if (currentStep < 8) {
             currentStep++;
@@ -73,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Логика для экрана 2 (Счетчик) ---
+    // Счетчик
     const minusBtn = document.querySelector('.minus');
     const plusBtn = document.querySelector('.plus');
     const adultsCount = document.getElementById('adultsCount');
@@ -83,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         plusBtn.addEventListener('click', () => {
             let count = parseInt(adultsCount.textContent) + 1;
             adultsCount.textContent = count;
-            updateInfoBox(count);
+            if(infoBoxText) infoBoxText.textContent = `Готовим на ${count} человек${count > 4 ? '' : 'а'}`;
         });
 
         minusBtn.addEventListener('click', () => {
@@ -91,18 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (count > 1) {
                 count--;
                 adultsCount.textContent = count;
-                updateInfoBox(count);
+                if(infoBoxText) infoBoxText.textContent = `Готовим на ${count} человек${count > 4 ? '' : 'а'}`;
             }
         });
     }
 
-    function updateInfoBox(count) {
-        if(infoBoxText) {
-            infoBoxText.textContent = `Готовим на ${count} человек${count > 4 ? '' : 'а'}`;
-        }
-    }
-
-    // --- Логика для экрана 4 (Бюджет в BYN) ---
+    // Бюджет
     const budgetSlider = document.getElementById('budgetSlider');
     const budgetValue = document.getElementById('budgetValue');
     const perPersonBudget = document.getElementById('perPersonBudget');
@@ -111,14 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
         budgetSlider.addEventListener('input', (e) => {
             const val = parseInt(e.target.value);
             budgetValue.textContent = val + ' BYN';
-            
-            // Считаем примерно на 2 взрослых
-            const perPerson = Math.round(val / 2);
-            perPersonBudget.textContent = perPerson;
+            perPersonBudget.textContent = Math.round(val / 2);
         });
     }
 
-    // --- Логика для экрана 5 (Пол - мультивыбор) ---
+    // Пол (мультивыбор)
     const cardFemale = document.getElementById('card-female');
     const cardMale = document.getElementById('card-male');
 
@@ -129,18 +113,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if(cardFemale) cardFemale.addEventListener('click', () => toggleCard(cardFemale));
     if(cardMale) cardMale.addEventListener('click', () => toggleCard(cardMale));
 
-    // --- Логика для экрана 6 (Тип питания - одиночный выбор) ---
+    // Тип питания (одиночный выбор)
     const dietCards = document.querySelectorAll('#screen-6 .select-card');
     dietCards.forEach(card => {
         card.addEventListener('click', function() {
-            // Снимаем выделение со всех
             dietCards.forEach(c => c.classList.remove('selected'));
-            // Выделяем текущую
             this.classList.add('selected');
         });
     });
 
-    // --- Логика для кнопки на 8 шаге (Финиш) ---
+    // Финиш
     const finishBtn = document.getElementById('finishBtn');
     const emailInput = document.getElementById('emailInput');
 
@@ -158,6 +140,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Инициализация при загрузке
     updateUI();
 });
