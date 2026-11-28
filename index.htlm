@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Рацион на неделю</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Хедер -->
+        <header class="app-header">
+            <button class="icon-btn"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="header-title">
+                <h1>Рацион на неделю</h1>
+                <span>quiz.legkost-test.online</span>
+            </div>
+            <button class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+
+        <div class="logo-container">
+            <h2 class="logo-text">Лёгкость</h2>
+        </div>
+
+        <!-- Прогресс-бар -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="step-info">
+            <span id="stepName">Кто ест</span>
+            <span id="stepCount">Шаг 2 из 9</span>
+        </div>
+
+        <!-- Экран 1: Кто будет кушать -->
+        <section class="screen active" id="screen-2">
+            <h2 class="question-title">Кто будет кушать?</h2>
+            
+            <div class="card count-card">
+                <span class="card-subtitle">ВЗРОСЛЫЕ</span>
+                <div class="counter">
+                    <button class="counter-btn minus"><i class="fa-solid fa-minus"></i></button>
+                    <span class="counter-value" id="adultsCount">2</span>
+                    <button class="counter-btn plus"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <p class="card-hint">Влияет на размер порций и объём закупки</p>
+            </div>
+
+            <div class="card toggle-card">
+                <div class="toggle-text">
+                    <h3>Есть дети?</h3>
+                    <p>Порции меньше, меню мягче</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="kidsToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-utensils"></i>
+                <div>
+                    <strong>Готовим на 2 человека</strong>
+                    <p>Каждое блюдо — 2 порции за одну готовку.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 2: Приемы пищи -->
+        <section class="screen" id="screen-3">
+            <h2 class="question-title">Сколько приёмов пищи в день?</h2>
+            <p class="question-subtitle">Отметь, что готовишь только себе, а что — на всю семью.</p>
+
+            <h4 class="section-label">ТЫ</h4>
+            <div class="card list-card">
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-mug-hot"></i> Завтрак</div>
+                    <input type="checkbox" checked>
+                    <span class="custom-checkbox"></span>
+                </label>
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-bowl-food"></i> Обед</div>
+                    <input type="checkbox" checked>
+                    <span class="custom-checkbox"></span>
+                </label>
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-plate-wheat"></i> Ужин</div>
+                    <input type="checkbox" checked>
+                    <span class="custom-checkbox"></span>
+                </label>
+            </div>
+
+            <h4 class="section-label">СЕМЬЯ</h4>
+            <div class="card list-card">
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-mug-hot"></i> Общие завтраки</div>
+                    <input type="checkbox">
+                    <span class="custom-checkbox"></span>
+                </label>
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-bowl-food"></i> Общие обеды</div>
+                    <input type="checkbox">
+                    <span class="custom-checkbox"></span>
+                </label>
+                <label class="list-item">
+                    <div class="item-left"><i class="fa-solid fa-plate-wheat"></i> Общие ужины</div>
+                    <input type="checkbox" checked>
+                    <span class="custom-checkbox"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Экран 3: Бюджет -->
+        <section class="screen" id="screen-4">
+            <h2 class="question-title">Бюджет на неделю</h2>
+            <p class="question-subtitle">Не будем предлагать то, что в него не влезет.</p>
+
+            <div class="budget-display">
+                <h1 id="budgetValue">5 600 ₽</h1>
+                <p>≈ <span id="perPersonBudget">2 800</span> ₽ на человека в неделю</p>
+            </div>
+
+            <div class="budget-slider-container">
+                <input type="range" min="3500" max="30000" step="100" value="5600" id="budgetSlider">
+                <div class="slider-labels">
+                    <span>3 500 ₽</span>
+                    <span>30 000 ₽+</span>
+                </div>
+            </div>
+
+            <div class="info-box success-box">
+                <i class="fa-solid fa-square-check"></i>
+                <div>
+                    <strong>Хороший бюджет</strong>
+                    <p>Ориентир — 2 800 ₽ на взрослого и 1 900 ₽ на ребёнка в неделю.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 4: Пол -->
+        <section class="screen" id="screen-5">
+            <h2 class="question-title">Какой у тебя пол?</h2>
+            <p class="question-subtitle">Нужен для расчёта дневной нормы калорий.</p>
+
+            <div class="grid-2">
+                <div class="card select-card">
+                    <div class="emoji">👩</div>
+                    <h3>Женский</h3>
+                </div>
+                <div class="card select-card">
+                    <div class="emoji">👨</div>
+                    <h3>Мужской</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 5: Тип питания -->
+        <section class="screen" id="screen-6">
+            <h2 class="question-title">Какой у тебя тип питания?</h2>
+            <p class="question-subtitle">Это поможет подобрать подходящие блюда.</p>
+
+            <div class="grid-2">
+                <div class="card select-card">
+                    <div class="emoji">🥩</div>
+                    <h3>Всеядный</h3>
+                    <p>Ем всё</p>
+                </div>
+                <div class="card select-card">
+                    <div class="emoji">🐟</div>
+                    <h3>Пескетарианец</h3>
+                    <p>Рыба и морепродукты</p>
+                </div>
+                <div class="card select-card">
+                    <div class="emoji">🥗</div>
+                    <h3>Вегетарианец</h3>
+                    <p>Без мяса и рыбы</p>
+                </div>
+                <div class="card select-card">
+                    <div class="emoji">🌱</div>
+                    <h3>Веган</h3>
+                    <p>Только растительное</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 6: Вкусы (Свайпер) -->
+        <section class="screen" id="screen-7">
+            <h2 class="question-title">Что тебе нравится?</h2>
+            <p class="question-subtitle">Так мы соберём твою вкусовую карту.</p>
+
+            <div class="swipe-card" id="swipeCard">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000&auto=format&fit=crop" alt="Говядина с овощами и рисом">
+                <div class="swipe-overlay">
+                    <h3>Говядина с овощами и рисом</h3>
+                    <p>430 ккал · порция</p>
+                </div>
+            </div>
+
+            <div class="swipe-actions">
+                <button class="swipe-btn reject"><i class="fa-solid fa-xmark"></i></button>
+                <button class="swipe-btn accept"><i class="fa-solid fa-heart"></i></button>
+            </div>
+            <p class="swipe-counter">1 из 24</p>
+        </section>
+
+        <!-- Кнопка Далее (Фиксированная) -->
+        <div class="bottom-action">
+            <button id="nextBtn">Далее <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
